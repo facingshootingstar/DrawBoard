@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>DrawBoard — Canvas Drawing App</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="toolbar">
+    <span class="logo">🎨 <b>Draw<span class="accent">Board</span></b></span>
+    <div class="tool-group">
+        <button class="tool active" data-tool="pen" onclick="setTool('pen')" title="Pen">✏️</button>
+        <button class="tool" data-tool="line" onclick="setTool('line')" title="Line">📏</button>
+        <button class="tool" data-tool="rect" onclick="setTool('rect')" title="Rectangle">⬜</button>
+        <button class="tool" data-tool="circle" onclick="setTool('circle')" title="Circle">⭕</button>
+        <button class="tool" data-tool="eraser" onclick="setTool('eraser')" title="Eraser">🧹</button>
+        <button class="tool" data-tool="text" onclick="setTool('text')" title="Text">📝</button>
+    </div>
+    <div class="tool-group">
+        <input type="color" id="color" value="#ffffff" class="color-input" onchange="setColor(this.value)">
+        <div class="color-presets">
+            <span class="preset" style="background:#fff" onclick="setColor('#ffffff')"></span>
+            <span class="preset" style="background:#ef4444" onclick="setColor('#ef4444')"></span>
+            <span class="preset" style="background:#f59e0b" onclick="setColor('#f59e0b')"></span>
+            <span class="preset" style="background:#10b981" onclick="setColor('#10b981')"></span>
+            <span class="preset" style="background:#3b82f6" onclick="setColor('#3b82f6')"></span>
+            <span class="preset" style="background:#a78bfa" onclick="setColor('#a78bfa')"></span>
+        </div>
+    </div>
+    <div class="tool-group">
+        <label class="size-label">Size: <span id="size-val">3</span></label>
+        <input type="range" min="1" max="30" value="3" id="brush-size" class="slider" oninput="document.getElementById('size-val').textContent=this.value">
+    </div>
+    <div class="tool-group">
+        <button class="tool" onclick="undo()" title="Undo">↩️</button>
+        <button class="tool" onclick="clearCanvas()" title="Clear">🗑️</button>
+        <button class="tool" onclick="saveCanvas()" title="Save PNG">📥</button>
+    </div>
+</div>
+<canvas id="canvas"></canvas>
+<script src="app.js"></script>
+</body></html>
